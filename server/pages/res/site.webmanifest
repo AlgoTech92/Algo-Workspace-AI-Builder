@@ -1,7 +1,7 @@
 {
-  "name": "Space Agent",
-  "short_name": "Space Agent",
-  "description": "Browser-first AI agent runtime.",
+  "name": "Algo: workspace builder agent by AlgoTech Builds",
+  "short_name": "Algo",
+  "description": "Algo: workspace builder agent by AlgoTech Builds",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
