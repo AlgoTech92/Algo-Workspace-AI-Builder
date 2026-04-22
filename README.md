@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder"><img src="./.github/readme-banner-thin.svg" alt="Algo banner" /></a>
+  <a href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder"><img src="./.github/algo-banner.png" alt="Algo banner" /></a>
 </p>
 
 <p align="center">
