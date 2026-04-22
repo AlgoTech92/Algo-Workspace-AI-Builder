@@ -36,8 +36,8 @@
     "npmRebuild": false,
     "publish": {
       "provider": "github",
-      "owner": "agent0ai",
-      "repo": "space-agent",
+      "owner": "AlgoTech92",
+      "repo": "Algo-Workspace-AI-Builder",
       "releaseType": "release"
     },
     "files": [

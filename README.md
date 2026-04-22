@@ -1,31 +1,20 @@
 <p align="center">
-  <a href="https://space-agent.ai"><img src="./.github/readme-banner-thin.svg" alt="Space Agent banner" /></a>
+  <a href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder"><img src="./.github/readme-banner-thin.svg" alt="Algo banner" /></a>
 </p>
 
 <p align="center">
 <br>
-  <a href="https://space-agent.ai"><img alt="Try Live Now!" src="./.github/readme-try-live-now.svg" /></a>
-  <br />
-  <br />
-  <a href="https://github.com/agent0ai/space-agent/releases/latest"><img alt="Run local App" height="50" src="https://img.shields.io/badge/Run%20local%20App-59F0A8?style=for-the-badge&labelColor=07111F&color=59F0A8" /></a>
+  <a href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest"><img alt="Run local App" height="50" src="https://img.shields.io/badge/Run%20local%20App-59F0A8?style=for-the-badge&labelColor=07111F&color=59F0A8" /></a>
   <a href="#host"><img alt="Host yourself" height="50" src="https://img.shields.io/badge/Host%20yourself-FFFFFF?style=for-the-badge&labelColor=07111F&color=FFFFFF" /></a>
 </p>
 
-<h3 align="center">Created by <a href="https://agent-zero.ai">Agent Zero</a>.</h3>
+<h3 align="center">Created by Drew Silva@AlgoTech Builds.</h3>
 
-<p align="center">
-  <a href="https://discord.gg/B8KZKNsPpj"><img alt="Discord" src="https://img.shields.io/badge/Discord-5865F2?style=flat&logo=discord&logoColor=white" /></a>
-  &nbsp;
-  <a href="https://x.com/Agent0ai"><img alt="X" src="https://img.shields.io/badge/X-000000?style=flat&logo=x&logoColor=white" /></a>
-  &nbsp;
-  <a href="https://www.youtube.com/@AgentZeroFW"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" /></a>
-  &nbsp;
-  <a href="https://deepwiki.com/agent0ai/space-agent"><img alt="Ask DeepWiki" src="https://deepwiki.com/badge.svg" /></a>
-</p>
+<!-- Social links removed -->
 
 ---
 
-## Why Space Agent Is Different
+## Why Algo Is Different
 
 <table width="100%" border="0" cellpadding="0" cellspacing="0">
   <tr>
@@ -40,11 +29,11 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="50%">
-      <img src="packaging/resources/icons/source/space-agent-icon-256.webp" alt="Space Agent app icon" width="120" />
+      <img src="packaging/resources/icons/source/space-agent-icon-256.webp" alt="Algo app icon" width="120" />
     </td>
     <td valign="top" width="50%">
       <strong>The agent lives in the frontend runtime</strong><br />
-      Space Agent runs in the browser layer itself, whether you open it in a tab or through the desktop app, so the agent can work directly with the same framework, modules, spaces, and UI it is reshaping.
+      Algo runs in the browser layer itself, whether you open it in a tab or through the desktop app, so the agent can work directly with the same framework, modules, spaces, and UI it is reshaping.
     </td>
   </tr>
   <tr>
@@ -60,16 +49,16 @@
   <tr>
     <td valign="top" width="50%">
       <strong>Puzzle-piece modularity</strong><br />
-      The core stays small. Most of Space Agent is made of modular pieces that can be added, removed, or swapped cleanly instead of being welded into one rigid app.
+      The core stays small. Most of Algo is made of modular pieces that can be added, removed, or swapped cleanly instead of being welded into one rigid app.
     </td>
     <td align="center" valign="top" width="50%">
-      <img src="app/L0/_all/mod/_core/visual/res/chat/admin/helmet_no_bg_256.webp" alt="Space Agent helmet" height="112" />
+      <img src="app/L0/_all/mod/_core/visual/res/chat/admin/helmet_no_bg_256.webp" alt="Algo helmet" height="112" />
     </td>
   </tr>
   <tr>
     <td valign="top" width="50%">
       <strong>Personal to hierarchical</strong><br />
-      Use Space Agent as a completely personal assistant, or organize it into a hierarchical system of users and groups as the scope grows.
+      Use Algo as a completely personal assistant, or organize it into a hierarchical system of users and groups as the scope grows.
     </td>
     <td valign="top" width="50%">
       <strong>Per-user work, group sharing</strong><br />
@@ -78,7 +67,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="50%">
-      <img src="app/L0/_all/mod/_core/visual/res/engineer/astronaut_red_512h.webp" alt="Space Agent astronaut" height="148" />
+      <img src="app/L0/_all/mod/_core/visual/res/engineer/astronaut_red_512h.webp" alt="Algo astronaut" height="148" />
     </td>
     <td valign="top" width="50%">
       <strong>Persistent admin and time travel</strong><br />
@@ -89,7 +78,7 @@
 
 ## Try it in 30 seconds
 
-# [space-agent.ai](https://space-agent.ai)
+# [Algo GitHub](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder)
 
 Try our demo server with guest account.
 
@@ -97,15 +86,15 @@ Try our demo server with guest account.
 
 ### The desktop app
 
-Grab the latest build from [GitHub Releases](https://github.com/agent0ai/space-agent/releases/latest). It runs everything as one app. No terminal required.
+Grab the latest build from [GitHub Releases](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest). It runs everything as one app. No terminal required.
 
 ### A real server, for you or your team
 
 <a id="host"></a>
 
 ```bash
-git clone https://github.com/agent0ai/space-agent.git
-cd space-agent
+git clone https://github.com/AlgoTech92/Algo-Workspace-AI-Builder.git
+cd Algo-Workspace-AI-Builder
 npm install
 
 # create yourself an admin
@@ -134,12 +123,10 @@ Run `node space help` to see the full command surface and built-in help for each
 
 ## AI-driven development and documentation
 
-Space Agent is developed by AI agents, including its documentation.
+Algo is developed by AI agents, including its documentation.
 
 The framework keeps a hierarchical `AGENTS.md` instruction system, plus skills and focused docs, so agents can understand ownership, architecture, workflows, and local implementation rules while they build and maintain the system autonomously.
 
 DeepWiki covers the human-readable side of that same knowledge base. Together, this keeps the codebase and its documentation prepared for autonomous agent work, and helps the documentation keep up with the pace of AI-driven development instead of falling behind.
 
-If you want the deep tour, start here:
-
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/agent0ai/space-agent)
+<!-- DeepWiki link removed -->
