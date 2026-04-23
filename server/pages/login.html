@@ -40,12 +40,17 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/pages/res/space-backdrop.css" />
     <style>
       :root {
         color-scheme: dark;
-        font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
-        --color-canvas: #050816;
+        --font-main: "Space Grotesk", sans-serif;
+        --font-tech: "JetBrains Mono", monospace;
+        --font-display: "Syncopate", sans-serif;
+        --color-canvas: #02040a;
         --color-canvas-elevated: #09111f;
         --color-canvas-deep: #02050d;
         --color-surface-1: #0d1628;
@@ -114,39 +119,74 @@
         overflow-y: auto;
       }
 
-      @keyframes login-fadein {
-        from { opacity: 0; }
-        to   { opacity: 1; }
+      /* --- BRUTAL OVERLAYS --- */
+      .brutal-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+      }
+      .scanlines {
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+        background-size: 100% 3px, 3px 100%;
+      }
+      .noise {
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .vignette {
+        background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.4) 100%);
       }
 
-      @keyframes login-fadeup {
-        from { opacity: 0; transform: translateY(10px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-
-      .intro-art {
-        animation: login-fadein 1.35s ease-out both;
-        animation-delay: 0ms;
-      }
-
-      h1 {
-        animation: login-fadeup 1.35s ease-out both;
-        animation-delay: 330ms;
-      }
-
-      .intro-copy {
-        animation: login-fadeup 1.35s ease-out both;
-        animation-delay: 600ms;
+      .brutal-title {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+        color: transparent;
+        background: linear-gradient(135deg, #fff 0%, var(--color-accent-primary) 50%, #fff 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: title-shine 8s linear infinite;
       }
 
       .login-panel {
-        animation: login-fadeup 0.7s ease-out both;
-        animation-delay: 1150ms;
+        --tilt-x: 0deg;
+        --tilt-y: 0deg;
+        transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+        transition: transform 0.15s ease-out;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2.5rem !important;
       }
 
-      .shell-footer {
-        animation: login-fadeup 0.7s ease-out both;
-        animation-delay: 1320ms;
+      .login-panel::before,
+      .login-panel::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--color-accent-primary);
+        pointer-events: none;
+      }
+      .login-panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+      .login-panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+      .brutal-tag {
+        position: absolute;
+        top: -25px;
+        left: 0;
+        font-family: var(--font-tech);
+        font-size: 0.65rem;
+        color: var(--color-accent-primary);
+        letter-spacing: 2px;
+        opacity: 0.6;
+      }
+
+      input {
+        font-family: var(--font-tech) !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        border-radius: 4px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -180,11 +220,27 @@
       .intro-floating-cluster {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 15.5rem) minmax(6.8rem, 9.8rem);
-        gap: clamp(0.3rem, 1.5vw, 0.95rem);
+        grid-template-columns: minmax(0, 18.5rem) minmax(6.8rem, 9.8rem);
+        gap: clamp(1.5rem, 4vw, 3rem);
         align-items: center;
         width: fit-content;
         max-width: 100%;
+      }
+
+      .intro-title h1 {
+        margin: 0;
+        font-size: clamp(3.5rem, 10vw, 5.5rem);
+        font-weight: 850;
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+        color: var(--color-accent-primary);
+        background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), #c084fc);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 25px rgba(125, 220, 255, 0.25));
+        animation: title-shine 4s linear infinite;
+        will-change: background-position;
       }
 
       .intro-title {
@@ -192,13 +248,25 @@
         --intro-title-float-y: 0px;
         --intro-title-rotate: 0deg;
         position: relative;
-        z-index: 1;
+        z-index: 10;
         min-width: 0;
-        transform:
-          translate3d(var(--intro-title-float-x), var(--intro-title-float-y), 0)
-          rotate(var(--intro-title-rotate));
+        animation: login-fadeup 1.35s ease-out both;
+        animation-delay: 330ms;
         transform-origin: 52% 52%;
         will-change: transform;
+      }
+
+      .tron-pulse {
+        animation: tron-pulse 3s infinite ease-in-out;
+      }
+
+      @keyframes tron-pulse {
+        0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.4)) brightness(1); }
+        50% { filter: drop-shadow(0 0 20px rgba(188, 0, 255, 0.6)) brightness(1.2); }
+      }
+
+      @keyframes title-shine {
+        to { background-position: 200% center; }
       }
 
       .intro-art {
@@ -214,15 +282,32 @@
         --astronaut-rotate: 0deg;
         position: relative;
         z-index: 0;
-        width: clamp(6.9rem, 15vw, 9.8rem);
+        width: clamp(8.5rem, 20vw, 12rem);
+        height: clamp(8.5rem, 20vw, 12rem);
         opacity: 0.94;
         pointer-events: none;
         user-select: none;
+        
+        /* THE FIX: Use original transparency to crop the checkerboard */
+        background-image: url('/pages/res/algo-tron.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        -webkit-mask-image: url('/pages/res/astronaut_no_bg.png');
+        mask-image: url('/pages/res/astronaut_no_bg.png');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+
+        filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.4));
         transform:
           translate3d(var(--astronaut-float-x), var(--astronaut-float-y), 0)
           rotate(var(--astronaut-rotate));
         transform-origin: 52% 56%;
-        will-change: transform;
+        will-change: transform, filter;
       }
 
       h1 {
@@ -745,8 +830,10 @@
       }
 
       .public-link:hover {
-        opacity: 0.96;
-        background: rgba(255, 255, 255, 0.05);
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 0 20px rgba(125, 220, 255, 0.15);
       }
 
       .public-link:focus-visible {
@@ -912,6 +999,10 @@
     </style>
   </head>
   <body class="space-theme-canvas">
+    <div class="brutal-overlay scanlines"></div>
+    <div class="brutal-overlay noise"></div>
+    <div class="brutal-overlay vignette"></div>
+
     <div class="space-backdrop" data-space-backdrop aria-hidden="true">
       <div class="space-backdrop-layer space-backdrop-glow"></div>
       <div class="space-backdrop-layer space-backdrop-stars space-backdrop-stars-deep"></div>
@@ -928,40 +1019,38 @@
       <section class="intro" aria-label="Space Agent overview">
         <div id="intro-floating-cluster" class="intro-floating-cluster">
           <div id="intro-title" class="intro-title">
-            <h1>Algo</h1>
+            <h1 class="brutal-title">Algo</h1>
           </div>
           <div class="intro-art" aria-hidden="true">
-            <img
+            <div
               id="intro-astronaut"
-              class="intro-astronaut"
-              src="/pages/res/astronaut_no_bg.webp"
-              alt=""
-              decoding="async"
-              draggable="false"
-            />
+              class="intro-astronaut tron-pulse"
+              aria-hidden="true"></div>
           </div>
         </div>
         <p class="intro-copy">
-          The AI agent<br />
-          that builds your space.<br />
-          Right in the browser.
+          Your personal AI engineer.<br />
+          Building the ultimate workspace.<br />
+          Live in your browser.
         </p>
       </section>
 
-      <section class="login-panel" aria-label="Login form" data-space-browser-compat-hide-on-fail>
+      <section class="login-panel" id="login-panel" aria-label="Login form" data-space-browser-compat-hide-on-fail>
+        <div class="brutal-tag">SECURE_AUTH_V2.0</div>
         <div id="login-actions">
           <form id="login-form">
             <label>
-              <span>Username</span>
-              <input id="username" name="username" type="text" autocomplete="username" required />
+              <span>[ USERNAME ]</span>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="IDENT_ID" required />
             </label>
             <label>
-              <span>Password</span>
+              <span>[ PASSWORD ]</span>
               <input
                 id="password"
                 name="password"
                 type="password"
                 autocomplete="current-password"
+                placeholder="********"
                 required
               />
             </label>
@@ -982,12 +1071,12 @@
               Guest accounts are temporary and may be removed any time.
             </span>
             </p>
-            <button id="submit-button" class="secondary-button" type="submit">Enter your Space</button>
+            <button id="submit-button" class="secondary-button" type="submit">ENTER_SPACE</button>
           </form>
           <div id="guest-option-group">
             <div class="login-separator">or</div>
             <button id="guest-create-button" class="primary-button" type="button">
-              Use Guest Account
+              INIT_GUEST_SESSION
             </button>
           </div>
         </div>
@@ -1021,7 +1110,7 @@
             <li>
               <a
                 class="public-link"
-                href="https://github.com/agent0ai/space-agent"
+                href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub repository"
@@ -1037,7 +1126,7 @@
             <li>
               <a
                 class="public-link"
-                href="https://discord.gg/B8KZKNsPpj"
+                href="https://discord.gg/Snjxq23x6"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Discord community"
@@ -1053,10 +1142,10 @@
             <li>
               <a
                 class="public-link"
-                href="https://x.com/Agent0ai"
+                href="https://x.com/AlgoTechBuilds"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Agent Zero on X"
+                aria-label="AlgoTech on X"
               >
                 <img
                   class="public-link-icon"
@@ -1069,14 +1158,14 @@
             <li>
               <a
                 class="public-link"
-                href="https://agent-zero.ai"
+                href="https://www.aisyncapp.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Agent Zero website"
+                aria-label="AiSyncapp website"
               >
                 <img
-                  class="public-link-icon public-link-icon-agent-zero"
-                  src="/pages/res/social-agent-zero.svg"
+                  class="public-link-icon"
+                  src="/pages/res/algo-logo-white.png"
                   alt=""
                   decoding="async"
                 />
@@ -1128,7 +1217,7 @@
             </svg>
             <a
               class="run-action-link run-action-primary"
-              href="https://github.com/agent0ai/space-agent/releases/latest"
+              href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest"
               target="_blank"
               rel="noreferrer"
             >
@@ -1167,7 +1256,7 @@
             </svg>
             <a
               class="run-action-link"
-              href="https://github.com/agent0ai/space-agent#host"
+              href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder#host"
               target="_blank"
               rel="noreferrer"
             >
@@ -1177,6 +1266,54 @@
         </div>
       </section>
     </div>
+    <script>
+      // --- BRUTAL RENDER LOOP ---
+      (function() {
+        const panel = document.getElementById('login-panel');
+        const astronaut = document.getElementById('intro-astronaut');
+        let mouseX = 0;
+        let mouseY = 0;
+        let lastX = 0;
+        let lastY = 0;
+        let velocity = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          velocity = Math.sqrt(dx*dx + dy*dy);
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+
+        function animate() {
+          const tiltX = mouseY * 15;
+          const tiltY = -mouseX * 15;
+          
+          if (panel) {
+            panel.style.setProperty('--tilt-x', `${tiltX}deg`);
+            panel.style.setProperty('--tilt-y', `${tiltY}deg`);
+          }
+
+          // Astronaut float
+          if (astronaut) {
+            const floatX = Math.sin(Date.now() / 1500) * 10 + (mouseX * 20);
+            const floatY = Math.cos(Date.now() / 1500) * 10 + (mouseY * 20);
+            astronaut.style.transform = `translate3d(${floatX}px, ${floatY}px, 0) rotate(${mouseX * 10}deg)`;
+          }
+
+          // Velocity-based star warp (mock effect)
+          const starVelocity = Math.min(velocity / 50, 2);
+          document.documentElement.style.setProperty('--star-warp', starVelocity);
+
+          velocity *= 0.95; // decay
+          requestAnimationFrame(animate);
+        }
+        animate();
+      })();
+    </script>
     <script src="/pages/res/space-backdrop.js"></script>
     <script src="/pages/res/browser-compat.js"></script>
     <script>
@@ -1964,11 +2101,11 @@
       if (allowLogin && !passwordLoginSupported) {
         setStatus(getUnsupportedPasswordLoginMessage(), "error");
       }
-      if (introAstronaut && !introAstronaut.complete) {
-        introAstronaut.addEventListener("load", startIntroFloat, { once: true });
-      } else {
-        startIntroFloat();
-      }
+      // if (introAstronaut && !introAstronaut.complete) {
+      //   introAstronaut.addEventListener("load", startIntroFloat, { once: true });
+      // } else {
+      //   startIntroFloat();
+      // }
         } catch (error) {
           logLoginError("Login shell startup failed", error);
 

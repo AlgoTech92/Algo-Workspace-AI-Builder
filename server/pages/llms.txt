@@ -9,8 +9,8 @@ Use `llms-full.txt` for the longer project description. Use the README for quick
 ## Project
 
 - [Space Agent full context](https://space-agent.ai/llms-full.txt): Expanded project summary derived from the current README and runtime contracts.
-- [GitHub README](https://raw.githubusercontent.com/agent0ai/space-agent/main/README.md): Product overview, quick starts, desktop app, self-hosting, and development entry points.
-- [Repo-wide AGENTS contract](https://raw.githubusercontent.com/agent0ai/space-agent/main/AGENTS.md): Documentation map, ownership rules, and top-level architecture.
+- [GitHub README](https://raw.githubusercontent.com/AlgoTech92/Algo-Workspace-AI-Builder/main/README.md): Product overview, quick starts, desktop app, self-hosting, and development entry points.
+- [Repo-wide AGENTS contract](https://raw.githubusercontent.com/AlgoTech92/Algo-Workspace-AI-Builder/main/AGENTS.md): Documentation map, ownership rules, and top-level architecture.
 
 ## Public Entry Points
 
@@ -19,8 +19,8 @@ Use `llms-full.txt` for the longer project description. Use the README for quick
 
 ## Downloads And Docs
 
-- [Latest desktop release](https://github.com/agent0ai/space-agent/releases/latest): Current desktop app binaries.
-- [DeepWiki](https://deepwiki.com/agent0ai/space-agent): Human-readable tour of the codebase and architecture.
+- [Latest desktop release](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest): Current desktop app binaries.
+- [DeepWiki](https://deepwiki.com/AlgoTech92/Algo-Workspace-AI-Builder): Human-readable tour of the codebase and architecture.
 
 ## Optional
 

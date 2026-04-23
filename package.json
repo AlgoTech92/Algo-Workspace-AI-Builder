@@ -1,12 +1,12 @@
 {
   "name": "algo",
-  "version": "0.36.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Browser-first AI agent with a thin Node.js server.",
   "author": "Jan Tomasek",
   "repository": {
     "type": "git",
-    "url": "https://github.com/agent0ai/space-agent.git"
+    "url": "https://github.com/AlgoTech92/Algo-Workspace-AI-Builder.git"
   },
   "main": "packaging/desktop/main.js",
   "scripts": {
@@ -75,7 +75,7 @@
     "linux": {
       "icon": "packaging/platforms/linux/icons",
       "category": "Development",
-      "maintainer": "Jan Tomasek <info@space-agent.ai>",
+      "maintainer": "AlgoTech Builds",
       "target": [
         "AppImage"
       ]

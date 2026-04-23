@@ -11,7 +11,12 @@
             <div class="agent-page-avatar-stage" aria-hidden="true">
               <img
                 class="agent-page-avatar-image"
-                src="/pages/res/astronaut_no_bg.webp"
+                :class="$store.appearance.currentSkin?.pulseClass"
+                :src="$store.appearance.currentSkin?.asset"
+                :style="{
+                  '-webkit-mask-image': $store.appearance.currentSkin?.mask ? `url('${$store.appearance.currentSkin.mask}')` : 'none',
+                  'mask-image': $store.appearance.currentSkin?.mask ? `url('${$store.appearance.currentSkin.mask}')` : 'none'
+                }"
                 alt=""
                 decoding="async"
                 draggable="false"
@@ -50,7 +55,7 @@
             <div class="dialog-actions agent-page-link-row">
               <a
                 class="secondary-button agent-page-compact-button"
-                href="https://github.com/agent0ai/space-agent"
+                href="https://github.com/AlgoTech92/Algo-Workspace-AI-Builder"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -59,6 +64,8 @@
               </a>
             </div>
           </article>
+
+
 
           <article class="space-card agent-page-card agent-page-personality-card">
             <div class="agent-page-card-header">

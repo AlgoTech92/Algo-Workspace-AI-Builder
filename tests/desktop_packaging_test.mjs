@@ -270,8 +270,8 @@ test("packaged desktop updater detects Windows metadata that is missing the curr
 test("packaged desktop debug reinstall stages same-version and downgrade releases against canonical GitHub assets", async () => {
   const publishConfig = {
     provider: "github",
-    owner: "agent0ai",
-    repo: "space-agent"
+    owner: "AlgoTech92",
+    repo: "Algo-Workspace-AI-Builder"
   };
   const fetchCalls = [];
   const fetchText = async (url) => {
@@ -316,13 +316,13 @@ test("packaged desktop debug reinstall stages same-version and downgrade release
   );
   assert.equal(
     sameVersionStage.provider.resolveFiles(sameVersionStage.info)[0].url.href,
-    "https://github.com/agent0ai/space-agent/releases/download/v0.49/Space-Agent-0.49-windows-x64.exe"
+    "https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/download/v0.49/Space-Agent-0.49-windows-x64.exe"
   );
   assert.equal(downgradeStage.comparison, -1);
   assert.equal(downgradeStage.tag, "v0.48");
   assert.deepEqual(fetchCalls, [
-    "https://github.com/agent0ai/space-agent/releases/download/v0.49/metadata-latest-windows.yml",
-    "https://github.com/agent0ai/space-agent/releases/download/v0.48/metadata-latest-windows.yml"
+    "https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/download/v0.49/metadata-latest-windows.yml",
+    "https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/download/v0.48/metadata-latest-windows.yml"
   ]);
 });
 

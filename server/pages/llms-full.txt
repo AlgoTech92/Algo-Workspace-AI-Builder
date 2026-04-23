@@ -36,7 +36,7 @@ Use `https://space-agent.ai` to try the hosted demo server with guest access whe
 
 Download the latest desktop build from:
 
-- [Latest desktop release](https://github.com/agent0ai/space-agent/releases/latest)
+- [Latest desktop release](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest)
 
 The desktop app runs the same browser-first runtime inside a packaged host, without requiring the user to manage a separate terminal session.
 
@@ -45,7 +45,7 @@ The desktop app runs the same browser-first runtime inside a packaged host, with
 Quick start from the README:
 
 ```bash
-git clone https://github.com/agent0ai/space-agent.git
+git clone https://github.com/AlgoTech92/Algo-Workspace-AI-Builder.git
 cd space-agent
 npm install
 node space user create admin --password "change-me-now" --full-name "Admin" --groups _admin
@@ -75,20 +75,20 @@ The project also uses plain-text `SKILL.md` files for agent capabilities and foc
 
 For a human-readable tour of the same codebase and concepts, use:
 
-- [DeepWiki](https://deepwiki.com/agent0ai/space-agent)
+- [DeepWiki](https://deepwiki.com/AlgoTech92/Algo-Workspace-AI-Builder)
 
 For the primary public product overview and quick starts, use:
 
-- [README.md](https://raw.githubusercontent.com/agent0ai/space-agent/main/README.md)
+- [README.md](https://raw.githubusercontent.com/AlgoTech92/Algo-Workspace-AI-Builder/main/README.md)
 
 For the architecture and ownership contract map that governs changes in-repo, use:
 
-- [AGENTS.md](https://raw.githubusercontent.com/agent0ai/space-agent/main/AGENTS.md)
+- [AGENTS.md](https://raw.githubusercontent.com/AlgoTech92/Algo-Workspace-AI-Builder/main/AGENTS.md)
 
 ## Important Links
 
 - [Live site](https://space-agent.ai/)
 - [Public login shell](https://space-agent.ai/login)
-- [GitHub repository](https://github.com/agent0ai/space-agent)
-- [Latest desktop release](https://github.com/agent0ai/space-agent/releases/latest)
+- [GitHub repository](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder)
+- [Latest desktop release](https://github.com/AlgoTech92/Algo-Workspace-AI-Builder/releases/latest)
 - [Agent Zero](https://agent-zero.ai)

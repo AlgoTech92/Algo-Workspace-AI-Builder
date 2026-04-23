@@ -1,0 +1,13 @@
+skins:
+  - id: tron
+    name: ALGO Tron
+    description: High-fidelity mecha character with neon pulse effects.
+    asset: /mod/_core/visual/res/chat/overlay/algo-tron.png
+    mask: /mod/_core/visual/res/chat/overlay/astronaut_no_bg.webp
+    pulseClass: tron-pulse
+  - id: legacy
+    name: Legacy Astronaut
+    description: The original space agent silhouette.
+    asset: /mod/_core/visual/res/chat/overlay/astronaut_no_bg.webp
+    mask: ""
+    pulseClass: ""

@@ -20,32 +20,32 @@ const EXAMPLE_ORDER = Object.freeze([
 ]);
 const RESOURCE_LINKS = Object.freeze([
   {
-    href: "https://github.com/agent0ai/space-agent",
+    href: "https://github.com/AlgoTech92/Algo-Workspace-AI-Builder",
     id: "github-repo",
     label: "GitHub Repo"
   },
   {
-    href: "https://deepwiki.com/agent0ai/space-agent",
+    href: "https://deepwiki.com/AlgoTech92/Algo-Workspace-AI-Builder",
     id: "deepwiki-docs",
     label: "DeepWiki Docs"
   },
   {
-    href: "https://agent-zero.ai",
+    href: "https://www.aisyncapp.com",
     id: "agent-zero-site",
-    label: "Agent Zero"
+    label: "AiSyncapp"
   },
   {
-    href: "https://discord.gg/B8KZKNsPpj",
+    href: "https://discord.gg/Snjxq23x6",
     id: "discord",
     label: "Discord"
   },
   {
-    href: "https://www.youtube.com/@AgentZeroFW",
+    href: "https://www.youtube.com/@AlgoTechBuilds-p7u",
     id: "youtube",
     label: "YouTube"
   },
   {
-    href: "https://x.com/Agent0ai",
+    href: "https://x.com/AlgoTechBuilds",
     id: "x",
     label: "X"
   }

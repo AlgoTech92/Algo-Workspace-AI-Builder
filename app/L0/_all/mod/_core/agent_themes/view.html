@@ -1,0 +1,126 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/mod/_core/agent/agent.css" />
+    <script type="module" src="/mod/_core/agent_themes/store.js"></script>
+  </head>
+  <body>
+    <section class="space-panel agent-page" x-data x-init="$store.appearance.init()">
+      <div class="agent-page-shell">
+        <div class="agent-page-grid">
+          <article class="space-card agent-page-card agent-page-appearance-card">
+            <div class="agent-page-card-header">
+              <h2>Appearance & Skins</h2>
+              <p>Customize ALGO's appearance with modular skin packs.</p>
+            </div>
+
+            <div class="agent-page-field">
+              <label class="field-label" style="font-size: 0.8rem; color: var(--color-text-tertiary); margin-bottom: 4px; display: block;">Active Skin Pack</label>
+              <select 
+                class="space-select" 
+                style="width: 100%; background: rgba(13, 23, 39, 0.72); border: 1px solid var(--space-card-border); color: white; padding: 8px; border-radius: 8px;"
+                x-model="$store.appearance.currentSkinId"
+                @change="$store.appearance.setSkin($el.value)"
+              >
+                <optgroup label="Presets">
+                  <template x-for="skin in $store.appearance.skins" :key="skin.id">
+                    <option :value="skin.id" x-text="skin.name"></option>
+                  </template>
+                </optgroup>
+                <optgroup label="Custom Skins" x-show="$store.appearance.customSkins.length > 0">
+                  <template x-for="skin in $store.appearance.customSkins" :key="skin.id">
+                    <option :value="skin.id" x-text="skin.name"></option>
+                  </template>
+                </optgroup>
+                <option value="custom_upload">Upload New Custom SVG...</option>
+              </select>
+            </div>
+
+            <div x-show="$store.appearance.currentSkinId === 'custom_upload'" class="agent-page-field" style="margin-top: 12px;">
+              <label class="field-label" style="font-size: 0.8rem; color: var(--color-text-tertiary); margin-bottom: 4px; display: block;">Upload Custom Character Asset</label>
+              <input 
+                type="file" 
+                accept=".svg,.png,.webp,image/*"
+                style="display: block; width: 100%; color: var(--color-text-primary);"
+                @change="
+                  const file = $event.target.files[0];
+                  if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                      if (file.type === 'image/svg+xml') {
+                        try {
+                          const svgText = e.target.result;
+                          const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+                          const svgNode = doc.querySelector('svg');
+                          if (svgNode) {
+                            const visualNodes = Array.from(svgNode.querySelectorAll('path, rect, polygon'));
+                            for (let i = 0; i < Math.min(5, visualNodes.length); i++) {
+                              const el = visualNodes[i];
+                              if (el.tagName === 'rect') {
+                                el.remove();
+                              } else if (el.tagName === 'path') {
+                                const d = el.getAttribute('d') || '';
+                                if (d.length < 200) el.remove();
+                              }
+                            }
+                          }
+                          const newSvgStr = new XMLSerializer().serializeToString(doc);
+                          const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(newSvgStr);
+                          $store.appearance.uploadCustomSkin(dataUrl, file.name.replace(/\.[^/.]+$/, ''));
+                        } catch (err) {
+                          console.error('SVG Parse error', err);
+                        }
+                      } else {
+                        const imgReader = new FileReader();
+                        imgReader.onload = (imgEvent) => {
+                           $store.appearance.uploadCustomSkin(imgEvent.target.result, file.name.replace(/\.[^/.]+$/, ''));
+                        };
+                        imgReader.readAsDataURL(file);
+                      }
+                      $el.value = '';
+                    };
+                    if (file.type === 'image/svg+xml') {
+                      reader.readAsText(file);
+                    } else {
+                      reader.readAsDataURL(file);
+                    }
+                  }
+                "
+              />
+              <p class="field-note" style="font-size: 0.7rem; color: var(--color-text-tertiary); margin-top: 4px;">For best results, upload a <strong>Transparent PNG</strong> or <strong>WEBP</strong>. Backgrounds are automatically stripped from SVGs.</p>
+            </div>
+
+            <div class="agent-page-skin-preview" style="display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 12px;" x-show="$store.appearance.currentSkinId !== 'custom_upload'">
+               <img 
+                 :src="$store.appearance.currentSkin?.asset" 
+                 :class="$store.appearance.currentSkin?.pulseClass"
+                 style="width: 50px; height: 50px; object-fit: contain;"
+               />
+               <div>
+                 <strong style="display: block; font-size: 0.9rem;" x-text="$store.appearance.currentSkin?.name"></strong>
+                 <p class="field-note" style="font-size: 0.75rem; color: var(--color-text-tertiary); margin: 0;" x-text="$store.appearance.currentSkin?.description || 'Custom User Upload'"></p>
+               </div>
+            </div>
+
+            <div style="margin-top: 16px;" x-show="$store.appearance.customSkins.length > 0">
+              <label class="field-label" style="font-size: 0.8rem; color: var(--color-text-tertiary); margin-bottom: 8px; display: block;">My Saved Skins</label>
+              <div class="agent-page-skin-gallery" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                 <template x-for="skin in $store.appearance.customSkins" :key="skin.id">
+                   <div style="position: relative; width: 84px; height: 96px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 2px solid transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: border-color 0.2s; overflow: visible;"
+                        :style="$store.appearance.currentSkinId === skin.id ? 'border-color: var(--color-accent); box-shadow: 0 0 10px var(--color-accent-dim);' : ''"
+                        @click="$store.appearance.setSkin(skin.id)"
+                        title="Click to activate">
+                      <img :src="skin.asset" style="width: 50px; height: 50px; object-fit: contain; margin-bottom: 6px;" />
+                      <div style="display: flex; gap: 4px; z-index: 10;">
+                        <button @click.stop="$store.appearance.renameCustomSkin(skin.id)" style="background: rgba(255, 255, 255, 0.15); color: white; border: none; border-radius: 4px; font-size: 9px; padding: 3px 6px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.15)'" title="Rename Skin">Rename</button>
+                        <button @click.stop="$store.appearance.deleteCustomSkin(skin.id)" style="background: rgba(220, 53, 69, 0.8); color: white; border: none; border-radius: 4px; font-size: 9px; padding: 3px 6px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='rgba(220, 53, 69, 1)'" onmouseout="this.style.background='rgba(220, 53, 69, 0.8)'" title="Delete Skin">Delete</button>
+                      </div>
+                   </div>
+                 </template>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

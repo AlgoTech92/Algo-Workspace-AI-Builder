@@ -5,9 +5,10 @@
     <link rel="stylesheet" href="/mod/_core/onscreen_agent/response-markdown.css" />
     <link rel="stylesheet" href="/mod/_core/huggingface/huggingface.css" />
     <script type="module" src="/mod/_core/onscreen_agent/store.js"></script>
+    <script type="module" src="/mod/_core/agent_themes/store.js"></script>
   </head>
   <body>
-    <div x-data class="onscreen-agent-root agent-thread-surface" x-init="$nextTick(() => $store.onscreenAgent.init())">
+    <div x-data class="onscreen-agent-root agent-thread-surface" x-init="$nextTick(() => { $store.onscreenAgent.init(); $store.appearance.init(); })">
       <x-context data-tags="onscreen"></x-context>
       <template x-if="$store.onscreenAgent && $store.onscreenAgent.shouldRenderShell">
         <section
@@ -90,7 +91,12 @@
                 <span class="onscreen-agent-avatar-flip">
                   <img
                     class="onscreen-agent-avatar-image"
-                    src="/mod/_core/visual/res/chat/overlay/astronaut_no_bg.webp"
+                    :class="$store.appearance.currentSkin?.pulseClass"
+                    :src="$store.appearance.currentSkin?.asset"
+                    :style="{
+                      '-webkit-mask-image': $store.appearance.currentSkin?.mask ? `url('${$store.appearance.currentSkin.mask}')` : 'none',
+                      'mask-image': $store.appearance.currentSkin?.mask ? `url('${$store.appearance.currentSkin.mask}')` : 'none'
+                    }"
                     alt=""
                     aria-hidden="true"
                     draggable="false"

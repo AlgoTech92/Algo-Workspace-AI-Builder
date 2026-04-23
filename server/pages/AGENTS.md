@@ -83,12 +83,18 @@ Current public shell assets:
 - renders the guest-account removal warning with yellow warning treatment and a recovery-safe inline Google Material Symbols warning icon, without depending on authenticated icon fonts
 - keeps the self-host call-to-action visually separated from the sign-in form even when guest account creation is disabled and the guest-only block is hidden
 - opens the self-host call-to-action as a two-panel login-styled modal: `Native App` and `Own Server` panels split left-right on desktop and stack top-bottom on mobile, with a privacy/security subtitle, one short explanatory line per panel, a large inline Material icon, and a local inline-icon action button
-- keeps the modal's outbound URLs as navigation only: the native app button links to the `agent0ai/space-agent` latest-release redirect, and the server-hosting button links to the README `#host` section
+- keeps the modal's outbound URLs as navigation only: the native app button links to the `AlgoTech92/Algo-Workspace-AI-Builder` latest-release redirect, and the server-hosting button links to the README `#host` section
 - keeps the footer social links as navigation-only outbound targets to the Space Agent repository, Discord community, Agent Zero website, and X account
 - keeps the mobile shell scrollable when the viewport is shorter than the content, and reserves extra small-screen side spacing for the intro column rather than inflating the login card
 - keeps the mirrored canvas gradient and star or glow backdrop pinned to fixed viewport layers while the login shell content scrolls
 - keeps the public-shell glass shadowless: no painted box-shadow, text-shadow, or drop-shadow treatments on first-party shell chrome, astronaut art, or footer icons
 - keeps login-specific styling and motion local
+- follows the "Brutal Mode" design contract for high-fidelity technical immersion:
+    - uses `--font-display: "Syncopate"` for uppercase brand headers and `--font-tech: "JetBrains Mono"` for UI elements and inputs
+    - implements global HUD overlays for `scanlines`, `noise`, and `vignette` to simulate a technical console aesthetic
+    - applies a reactive 3D tilt transformation to the login card based on mouse position
+    - uses high-velocity animation loops for logo floating and background warp effects based on user interaction speed
+    - keeps text-stroke and gradient-clip effects on headers for a cinematic branding feel
 
 `share_space.html`:
 
@@ -116,8 +122,8 @@ Current public shell assets:
 - runs the shared public-shell browser compatibility gate from `server/pages/res/browser-compat.js` before launcher logic starts, and renders the same blocking message contract as `/login` when the browser is missing required runtime features for the later app shell
 - renders the same centered footer treatment as `/login`: white semi-transparent outbound icons for GitHub, Discord, X, and a slightly larger Agent Zero logo in the last slot, followed by the injected `SPACE_PROJECT_VERSION` value beneath that icon row
 - accepts an optional `next` query param, grants per-tab launcher access through `sessionStorage`, and routes the Enter or Admin buttons back to the original target when appropriate
-- mirrors the login-shell intro layout, floating astronaut, and public backdrop while replacing the right-side form card with direct launcher actions
-- keeps the footer social links as navigation-only outbound targets to the Space Agent repository, Discord community, Agent Zero website, and X account
+- mirrors the login-shell "Brutal Mode" design contract: uses the same technical typography stack (Syncopate, JetBrains Mono), atmospheric overlays, and reactive 3D motion for launcher actions
+- keeps the footer social links as navigation-only outbound targets to the AlgoTech builds ecosystem (GitHub, Discord, X, AiSyncapp)
 - keeps extra small-screen side spacing around the launcher shell and a generous top and inter-button gap when the launcher actions collapse below the intro copy
 - should reuse the mirrored public backdrop assets instead of introducing a second standalone visual system
 - `/login` and `/enter` launcher actions plus public footer links must keep a stable clickable hitbox on hover and focus; use opacity, border, background, or outline changes instead of translate-based lift
